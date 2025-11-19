@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi novia?</title>
+
+<!-- Tipografía elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #fff0f6;
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        color: #d6336c;
+        margin-top: 60px;
+        padding: 0 20px;
+    }
+
+    /* Botones */
+    .btn {
+        padding: 12px 24px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.2s;
+    }
+
+    #siBtn {
+        background: #d6336c;
+        color: white;
+    }
+
+    #noBtn {
+        background: #adb5bd;
+        color: white;
+        position: absolute;
+    }
+
+    /* Corazones animados */
+    .corazon {
+        position: fixed;
+        color: #ff4d6d;
+        font-size: 22px;
+        animation: flotar 3s linear forwards;
+        opacity: 0.8;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1.6); opacity: 0; }
+    }
+
+    /* Mensaje final */
+    #final {
+        display: none;
+        margin-top: 80px;
+        font-family: 'Playfair Display', serif;
+        color: #c9184a;
+        font-size: 24px;
+        padding: 0 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="pregunta">¿Quieres ser mi novia? 💗</h1>
+
+<button id="siBtn" class="btn">Sí</button>
+<button id="noBtn" class="btn">No</button>
+
+<h2 id="final">Yo sabía que ibas a decir que sí… Ahora te voy a cuidar y darte todo el amor que llevo guardado para ti. ❤️</h2>
+
+<script>
+    const siBtn = document.getElementById("siBtn");
+    const noBtn = document.getElementById("noBtn");
+    const pregunta = document.getElementById("pregunta");
+    const finalMsg = document.getElementById("final");
+
+    let persecuciones = 0;
+
+    // Corazones animados cada vez que se mueve el botón
+    function crearCorazon() {
+        const heart = document.createElement("div");
+        heart.classList.add("corazon");
+        heart.innerHTML = "❤";
+
+        heart.style.left = (Math.random() * 90) + "vw";
+        heart.style.top = "80vh";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    // Botón NO se escapa
+    noBtn.addEventListener("mouseover", () => {
+        persecuciones++;
+
+        let x = Math.random() * (window.innerWidth - 80);
+        let y = Math.random() * (window.innerHeight - 200) + 100;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        crearCorazon();
+        crearCorazon();
+        crearCorazon();
+
+        if (persecuciones === 6) {
+            pregunta.innerHTML = "¿No te cansas? 🤭";
+        }
+    });
+
+    // Botón SÍ (final)
+    siBtn.addEventListener("click", () => {
+        siBtn.style.display = "none";
+        noBtn.style.display = "none";
+        pregunta.style.display = "none";
+
+        finalMsg.style.display = "block";
+
+        for (let i = 0; i < 30; i++) {
+            setTimeout(crearCorazon, i * 150);
+        }
+    });
+</script>
+
+</body>
+</html>
